@@ -113,11 +113,13 @@ h2 {
 
 .buttonContainer {
     width: 45%;
+    height: 60vh;
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
     gap: 20px;
     margin: 0 20px;
-    padding: 5px;
+    padding: 0 5px;
     box-sizing: border-box;
 }
 
@@ -135,7 +137,7 @@ h2 {
     font-weight: 600;
     color: white;
     line-height: 35px;
-    margin: 10px 0;
+    margin: 0;
     box-sizing: border-box;
     border-radius: 10px;
 }
@@ -269,13 +271,16 @@ hr.line2 {
 
     .buttonContainer {
         width: 100%;
+        height: auto;
         margin: 0;
         gap: 12px;
+        padding: 5px;
     }
 
     #deadline9,
     #deadline12,
     #videoTitle {
+        margin: 10px 0;
         padding: 16px;
         line-height: 1.4;
         font-size: 16px;
