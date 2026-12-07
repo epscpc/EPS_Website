@@ -13,6 +13,314 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/fav/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-title" content="Elgin Park">
     <link rel="manifest" href="/fav/site.webmanifest">
+    <style>
+        :root {
+            --purple-950: #240052;
+            --purple-900: #35105f;
+            --purple-800: #5425a0;
+            --purple-700: #6d35bd;
+            --purple-600: #8051cc;
+            --purple-500: #9b72df;
+            --purple-100: #eee7fb;
+            --purple-50: #f8f5ff;
+            --ink: #251b32;
+            --muted: #695e76;
+            --card: rgba(255, 255, 255, 0.94);
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 12% 8%, rgba(155, 114, 223, 0.24), transparent 24rem),
+                radial-gradient(circle at 88% 18%, rgba(109, 53, 189, 0.18), transparent 30rem),
+                linear-gradient(145deg, #fbfaff 0%, #f3effa 100%);
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            line-height: 1.65;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.38;
+            background-image:
+                linear-gradient(rgba(109, 53, 189, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(109, 53, 189, 0.05) 1px, transparent 1px);
+            background-size: 32px 32px;
+            mask-image: linear-gradient(to bottom, black, transparent 82%);
+        }
+
+        #main {
+            width: min(1180px, calc(100% - 40px));
+            margin: 42px auto 70px;
+        }
+
+        .page-title {
+            position: relative;
+            width: fit-content;
+            margin: 0 0 28px;
+            color: var(--purple-950);
+            font-size: clamp(3rem, 7vw, 6rem);
+            line-height: 0.95;
+            letter-spacing: -0.065em;
+            text-wrap: balance;
+        }
+
+        .page-title::after {
+            content: "";
+            display: block;
+            width: 72%;
+            height: 8px;
+            margin-top: 18px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--purple-700), var(--purple-500), transparent);
+            box-shadow: 0 8px 24px rgba(109, 53, 189, 0.22);
+        }
+
+        .content-section {
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 48px;
+            padding: clamp(24px, 4vw, 48px);
+            border: 1px solid rgba(109, 53, 189, 0.13);
+            border-radius: 28px;
+            background: var(--card);
+            box-shadow: 0 24px 70px rgba(58, 29, 94, 0.12);
+            backdrop-filter: blur(14px);
+        }
+
+        .content-section::before {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            right: -130px;
+            top: -150px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(155, 114, 223, 0.34), transparent 68%);
+        }
+
+        .content-section h2,
+        .page-subtitle {
+            color: var(--purple-900);
+            letter-spacing: -0.035em;
+        }
+
+        .content-section h2 { margin-top: 0; font-size: clamp(1.8rem, 3vw, 2.5rem); }
+        .content-section p { max-width: 900px; }
+
+        .content-section > ul {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin: 24px 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .content-section > ul li {
+            min-height: 100%;
+            padding: 18px 20px;
+            border: 1px solid rgba(109, 53, 189, 0.10);
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(248, 245, 255, 0.95), rgba(238, 231, 251, 0.78));
+        }
+
+        .content-section > ul li b { color: var(--purple-800); }
+
+        .media-pair-container {
+            display: grid;
+            grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
+            align-items: center;
+            gap: 24px;
+            margin: 28px 0;
+        }
+
+        .responsive-iframe-container {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border: 8px solid white;
+            border-radius: 22px;
+            box-shadow: 0 18px 42px rgba(53, 16, 95, 0.18);
+            background: var(--purple-100);
+        }
+
+        .youtube-embed { width: 100% !important; height: 100% !important; border: 0; }
+        .media-pair-container img {
+            width: 100%;
+            max-width: 430px;
+            height: auto;
+            margin: auto;
+            border-radius: 18px;
+            filter: saturate(1.05) drop-shadow(0 16px 28px rgba(53, 16, 95, 0.14));
+        }
+
+        details {
+            border: 1px solid rgba(109, 53, 189, 0.16);
+            border-radius: 18px;
+            background: linear-gradient(135deg, var(--purple-50), white);
+        }
+
+        details summary {
+            cursor: pointer;
+            padding: 16px 20px;
+            color: var(--purple-900);
+            font-weight: 800;
+            list-style-position: inside;
+        }
+
+        details[open] summary {
+            border-bottom: 1px solid rgba(109, 53, 189, 0.12);
+        }
+
+        details > ol,
+        details > p { margin: 20px 28px; }
+
+        .page-subtitle {
+            margin: 0 0 22px;
+            font-size: clamp(2rem, 4vw, 3.2rem);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .info-card {
+            position: relative;
+            overflow: hidden;
+            min-width: 0;
+            padding: 26px;
+            border: 1px solid rgba(109, 53, 189, 0.12);
+            border-radius: 22px;
+            background: var(--card);
+            box-shadow: 0 10px 32px rgba(53, 16, 95, 0.08);
+            transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+        }
+
+        .info-card::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 auto;
+            height: 5px;
+            background: linear-gradient(90deg, var(--purple-900), var(--purple-500));
+            transform: scaleX(0.18);
+            transform-origin: left;
+            transition: transform 220ms ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(109, 53, 189, 0.28);
+            box-shadow: 0 22px 50px rgba(53, 16, 95, 0.16);
+        }
+
+        .info-card:hover::before { transform: scaleX(1); }
+
+        .info-card h3 {
+            margin: 4px 0 12px;
+            color: var(--purple-900);
+            font-size: 1.35rem;
+            line-height: 1.25;
+            letter-spacing: -0.025em;
+        }
+
+        .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            min-height: 28px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            color: white;
+            background: var(--purple-700);
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+        }
+
+        .grade-tag-9,
+        .grade-tag-10,
+        .grade-tag-11,
+        .grade-tag-12 { background: var(--purple-900); }
+
+        .type-tag-required { background: var(--purple-500); }
+        .type-tag-elective { background: var(--purple-700); }
+
+        .info-card ul { margin: 12px 0 18px; padding-left: 20px; }
+        .info-card li { margin: 4px 0; }
+        .item-identifier {
+            margin: 20px 0 0;
+            padding-top: 14px;
+            border-top: 1px solid rgba(109, 53, 189, 0.10);
+            color: var(--purple-800);
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 0.045em;
+        }
+
+        a { color: var(--purple-700); }
+        a:hover { color: var(--purple-950); }
+
+        .details-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            margin-top: 10px;
+            padding: 9px 18px;
+            border-radius: 999px;
+            color: white !important;
+            background: linear-gradient(135deg, var(--purple-800), var(--purple-600));
+            font-weight: 800;
+            text-decoration: none;
+            box-shadow: 0 10px 24px rgba(84, 37, 160, 0.22);
+            transition: transform 180ms ease, box-shadow 180ms ease;
+        }
+
+        .details-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px rgba(84, 37, 160, 0.30);
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .page-title, .content-section, .page-subtitle, .info-card {
+                animation: rise-in 650ms both;
+            }
+            .info-card:nth-child(3n + 2) { animation-delay: 70ms; }
+            .info-card:nth-child(3n) { animation-delay: 140ms; }
+            @keyframes rise-in {
+                from { opacity: 0; transform: translateY(18px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        }
+
+        @media (max-width: 980px) {
+            .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .media-pair-container { grid-template-columns: 1fr; }
+            .media-pair-container img { justify-self: center; }
+        }
+
+        @media (max-width: 680px) {
+            #main { width: min(100% - 24px, 1180px); margin-top: 24px; }
+            .page-title { margin-bottom: 22px; }
+            .content-section { border-radius: 20px; }
+            .content-section > ul,
+            .card-grid { grid-template-columns: 1fr; }
+            .info-card { padding: 22px; }
+            details > ol,
+            details > p { margin: 16px 18px; }
+        }
+    </style>
 </head>
 
 <body>
