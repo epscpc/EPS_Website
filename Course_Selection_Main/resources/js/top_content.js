@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", function() {
     const navbar = document.querySelector('.l1');
     if (!navbar) return;
     const navToggle = navbar.querySelector('.nav-toggle');
-    const mobileMediaQuery = window.matchMedia('(max-width: 900px)');
+    const mobileMediaQuery = window.matchMedia('(max-width: 1100px)');
     let lastScroll = 0;
 
     const dropdowns = Array.from(navbar.querySelectorAll('.dropdown'));
